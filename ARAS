@@ -1,0 +1,320 @@
+import { motion } from "framer-motion";
+import heroImg from "@/assets/aras-hero.jpg";
+import { Shield, Target, Users, Radio, Award, Clock, ChevronDown, Crosshair, Lock, MessageSquare, Star, ArrowRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 30 },
+  visible: (i: number = 0) => ({
+    opacity: 1,
+    y: 0,
+    transition: { delay: i * 0.1, duration: 0.6, ease: "easeOut" },
+  }),
+};
+
+const SectionTitle = ({ children, sub }: { children: React.ReactNode; sub?: string }) => (
+  <div className="mb-10 text-center">
+    <h2 className="text-gold-gradient font-display text-3xl font-bold uppercase tracking-[0.2em] md:text-4xl">
+      {children}
+    </h2>
+    {sub && <p className="mt-2 font-body text-sm tracking-widest text-muted-foreground uppercase">{sub}</p>}
+    <div className="section-divider mx-auto mt-6 w-32" />
+  </div>
+);
+
+const InfoCard = ({ icon: Icon, title, text }: { icon: React.ElementType; title: string; text: string }) => (
+  <motion.div
+    variants={fadeUp}
+    className="group rounded-lg border border-border bg-card p-6 transition-all duration-300 hover:border-gold-dim hover:glow-gold"
+  >
+    <Icon className="mb-4 h-8 w-8 text-primary" />
+    <h3 className="font-display text-lg font-semibold uppercase tracking-wider text-foreground">{title}</h3>
+    <p className="mt-2 font-body text-sm leading-relaxed text-muted-foreground">{text}</p>
+  </motion.div>
+);
+
+const Index = () => {
+  const requirements = [
+    { icon: Clock, title: "Minimalus amžius 18+", text: "Visi kandidatai turi būti ne jaunesni nei 18 metų, kad galėtų pretenduoti į ARAS operacijas." },
+    { icon: Radio, title: "Mikrofonas ir Discord", text: "Veikiantis mikrofonas ir aktyvus Discord paskyra yra privalomi visai komunikacijai ir operacijoms." },
+    { icon: Target, title: "Minimum 20 val. aktyvumo", text: "Privalote palaikyti mažiausiai 20 aktyvių valandų per savaitę, kad išliktumėte padalinyje." },
+    { icon: Shield, title: "Švari istorija", text: "Jokių rimtų drausminių nuobaudų ar blokavimų per pastarąsias 30 dienų. Tikimasi profesionalaus elgesio." },
+  ];
+
+  const selectionSteps = [
+    { step: "01", title: "Paraiškos peržiūra", desc: "Jūsų pateikta paraiška peržiūrima ARAS vadovybės per 24–72 valandas." },
+    { step: "02", title: "Pokalbio etapas", desc: "Atrinkti kandidatai dalyvauja balso pokalbyje, siekiant įvertinti komunikaciją ir motyvaciją." },
+    { step: "03", title: "Mokymo programa", desc: "Griežta mokymo fazė, apimanti taktiką, protokolus ir komandinį koordinavimą." },
+    { step: "04", title: "Galutinis priėmimas", desc: "Sėkmingai užbaigus mokymus, esate oficialiai priimamas kaip ARAS operatorius." },
+  ];
+
+  const ranks = [
+    { rank: "Rekrutas", desc: "Pradinis lygis. Vyksta vertinimas ir baziniai mokymai.", color: "text-muted-foreground" },
+    { rank: "Operatorius", desc: "Pilnai apmokytas narys, turintis leidimą visoms standartinėms operacijoms.", color: "text-foreground" },
+    { rank: "Vyr. Operatorius", desc: "Patyręs narys, galintis vadovauti būriams ir mokyti rekrutus.", color: "text-primary" },
+    { rank: "Vadovybė", desc: "Padalinio lyderiai, atsakingi už strategiją, verbavimą ir priežiūrą.", color: "text-gold-glow" },
+  ];
+
+  const rules = [
+    "Visada laikykitės subordinacijos grandinės — vadovų įsakymai nėra pasirenkami.",
+    "Jokiu būdu negalima piktnaudžiauti galia, įranga ar įgaliojimais.",
+    "Operacijų ir viešų sąveikų metu būtina išlaikyti visišką profesionalumą.",
+    "Neleistinas taktinės informacijos atskleidimas baigsis nedelsiant pašalinimu.",
+    "Gerbkite visus operatorius, nepaisant rango — komandinis darbas yra viskas.",
+    "Už pažeidimus gresia pažeminimas, sustabdymas arba nuolatinis pašalinimas.",
+  ];
+
+  const benefits = [
+    { icon: Star, title: "Elitinis vaidmenų žaidimas", text: "Patirkite labiausiai įtraukiantį taktinį vaidmenų žaidimą su organizuotomis, didelės rizikos operacijomis." },
+    { icon: Users, title: "Kvalifikuota komanda", text: "Dirbkite kartu su atsidavusiais, patyrusiais operatoriais, kurie rimtai žiūri į savo amatą." },
+    { icon: Award, title: "Karjeros progresas", text: "Aiški rangų struktūra su realiomis paaukštinimo galimybėmis, paremtomis nuopelnais ir veikla." },
+  ];
+
+  return (
+    <div className="min-h-screen bg-background">
+      {/* HERO */}
+      <section className="relative flex min-h-screen items-center justify-center overflow-hidden">
+        <div className="absolute inset-0">
+          <img src={heroImg} alt="ARAS taktinė komanda" width={1287} height={836} className="h-full w-full object-cover" />
+          <div className="absolute inset-0 bg-gradient-to-b from-background/80 via-background/60 to-background" />
+        </div>
+        <motion.div
+          initial="hidden"
+          animate="visible"
+          variants={{ visible: { transition: { staggerChildren: 0.15 } } }}
+          className="relative z-10 text-center px-4"
+        >
+          <motion.div variants={fadeUp} className="mb-4 inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5">
+            <Crosshair className="h-4 w-4 text-primary" />
+            <span className="font-display text-xs uppercase tracking-[0.3em] text-primary">Priėmimas atidarytas</span>
+          </motion.div>
+          <motion.h1 variants={fadeUp} custom={1} className="font-display text-5xl font-bold uppercase tracking-[0.15em] text-foreground md:text-7xl lg:text-8xl">
+            Lietuvos <span className="text-gold-gradient">ARAS</span>
+          </motion.h1>
+          <motion.p variants={fadeUp} custom={2} className="mt-2 font-display text-lg uppercase tracking-[0.4em] text-muted-foreground md:text-xl">
+            Elitinio taktinio padalinio verbavimas
+          </motion.p>
+          <motion.div variants={fadeUp} custom={3} className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
+            <Button variant="tactical" size="lg" className="px-10 text-base">
+              Pateikti paraišką <ArrowRight className="ml-2 h-4 w-4" />
+            </Button>
+            <Button variant="tacticalOutline" size="lg" className="px-10 text-base">
+              Sužinoti daugiau
+            </Button>
+          </motion.div>
+        </motion.div>
+        <motion.div
+          animate={{ y: [0, 10, 0] }}
+          transition={{ repeat: Infinity, duration: 2 }}
+          className="absolute bottom-8 z-10"
+        >
+          <ChevronDown className="h-6 w-6 text-primary/60" />
+        </motion.div>
+      </section>
+
+      {/* APIE */}
+      <motion.section
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-100px" }}
+        variants={{ visible: { transition: { staggerChildren: 0.1 } } }}
+        className="bg-tactical-gradient px-4 py-24"
+      >
+        <div className="mx-auto max-w-4xl text-center">
+          <SectionTitle sub="Kas mes esame">Apie ARAS</SectionTitle>
+          <motion.p variants={fadeUp} className="font-body text-lg leading-relaxed text-secondary-foreground">
+            ARAS (Ypatingoji Rinktinė) yra pagrindinis Lietuvos policijos kovos su terorizmu ir specialiųjų operacijų padalinys.
+            Mūsų serveryje mes atkuriame šią elitinę pajėgą su neprilygstamu tikslumu — vykdome didelės rizikos operacijas,
+            įkaitų gelbėjimo misijas, ginkluotų įtariamųjų sulaikymą ir VIP apsaugos užduotis.
+          </motion.p>
+          <motion.p variants={fadeUp} custom={1} className="mt-4 font-body text-base leading-relaxed text-muted-foreground">
+            Mūsų operatoriai dirba kaip vienas darnus padalinys, pasikliaudami disciplina, komunikacija ir taktiniu meistriškumu
+            kiekvienoje situacijoje. Jei ieškote tikslo, brolybės ir intensyviausio vaidmenų žaidimo patirties — ARAS yra jūsų pašaukimas.
+          </motion.p>
+        </div>
+      </motion.section>
+
+      {/* REIKALAVIMAI */}
+      <motion.section
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-100px" }}
+        variants={{ visible: { transition: { staggerChildren: 0.1 } } }}
+        className="px-4 py-24"
+      >
+        <div className="mx-auto max-w-5xl">
+          <SectionTitle sub="Ko tikimės">Reikalavimai</SectionTitle>
+          <div className="grid gap-6 sm:grid-cols-2">
+            {requirements.map((r) => (
+              <InfoCard key={r.title} {...r} />
+            ))}
+          </div>
+        </div>
+      </motion.section>
+
+      {/* ATRANKOS PROCESAS */}
+      <motion.section
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-100px" }}
+        variants={{ visible: { transition: { staggerChildren: 0.15 } } }}
+        className="bg-tactical-gradient px-4 py-24"
+      >
+        <div className="mx-auto max-w-4xl">
+          <SectionTitle sub="Jūsų kelias">Atrankos procesas</SectionTitle>
+          <div className="space-y-0">
+            {selectionSteps.map((s, i) => (
+              <motion.div key={s.step} variants={fadeUp} custom={i} className="relative flex gap-6 pb-10 last:pb-0">
+                <div className="flex flex-col items-center">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-primary bg-background font-display text-sm font-bold text-primary">
+                    {s.step}
+                  </div>
+                  {i < selectionSteps.length - 1 && <div className="mt-2 w-px flex-1 bg-border" />}
+                </div>
+                <div className="pt-2">
+                  <h3 className="font-display text-lg font-semibold uppercase tracking-wider text-foreground">{s.title}</h3>
+                  <p className="mt-1 font-body text-sm text-muted-foreground">{s.desc}</p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </motion.section>
+
+      {/* TAISYKLĖS */}
+      <motion.section
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-100px" }}
+        variants={{ visible: { transition: { staggerChildren: 0.08 } } }}
+        className="px-4 py-24"
+      >
+        <div className="mx-auto max-w-4xl">
+          <SectionTitle sub="Aukščiausi standartai">Taisyklės ir elgesys</SectionTitle>
+          <div className="space-y-3">
+            {rules.map((rule, i) => (
+              <motion.div
+                key={i}
+                variants={fadeUp}
+                custom={i}
+                className="flex items-start gap-4 rounded-lg border border-border bg-card p-4 transition-colors hover:border-gold-dim"
+              >
+                <Lock className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
+                <p className="font-body text-sm text-secondary-foreground">{rule}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </motion.section>
+
+      {/* RANGAI */}
+      <motion.section
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-100px" }}
+        variants={{ visible: { transition: { staggerChildren: 0.12 } } }}
+        className="bg-tactical-gradient px-4 py-24"
+      >
+        <div className="mx-auto max-w-4xl">
+          <SectionTitle sub="Kopk aukštyn">Rangų struktūra</SectionTitle>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {ranks.map((r, i) => (
+              <motion.div
+                key={r.rank}
+                variants={fadeUp}
+                custom={i}
+                className="rounded-lg border border-border bg-card p-6 transition-all hover:border-gold-dim hover:glow-gold"
+              >
+                <div className="flex items-center gap-3">
+                  <Award className={`h-6 w-6 ${r.color}`} />
+                  <h3 className={`font-display text-lg font-bold uppercase tracking-wider ${r.color}`}>{r.rank}</h3>
+                </div>
+                <p className="mt-2 font-body text-sm text-muted-foreground">{r.desc}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </motion.section>
+
+      {/* KODĖL PRISIJUNGTI */}
+      <motion.section
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-100px" }}
+        variants={{ visible: { transition: { staggerChildren: 0.1 } } }}
+        className="px-4 py-24"
+      >
+        <div className="mx-auto max-w-5xl">
+          <SectionTitle sub="ARAS privalumai">Kodėl prisijungti</SectionTitle>
+          <div className="grid gap-6 sm:grid-cols-3">
+            {benefits.map((b) => (
+              <InfoCard key={b.title} {...b} />
+            ))}
+          </div>
+        </div>
+      </motion.section>
+
+      {/* KONTAKTAI */}
+      <section className="bg-tactical-gradient px-4 py-24">
+        <div className="mx-auto max-w-3xl text-center">
+          <SectionTitle sub="Susisiekite">Kontaktai ir pagalba</SectionTitle>
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={{ visible: { transition: { staggerChildren: 0.1 } } }}
+          >
+            <motion.div variants={fadeUp} className="mx-auto mb-8 max-w-md rounded-lg border border-border bg-card p-6">
+              <MessageSquare className="mx-auto mb-3 h-8 w-8 text-primary" />
+              <p className="font-body text-sm text-secondary-foreground">
+                Dėl klausimų apie verbavimą ar padalinį susisiekite Discord:
+              </p>
+              <p className="mt-2 font-display text-lg font-semibold tracking-wider text-primary">
+                ARAS Command #verbavimas
+              </p>
+              <p className="mt-1 font-body text-xs text-muted-foreground">
+                Arba parašykite bet kuriam nariui su <span className="text-primary">@ARAS Staff</span> rolę
+              </p>
+            </motion.div>
+            <motion.div variants={fadeUp} custom={1} className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-5 py-2">
+              <Clock className="h-4 w-4 text-primary animate-pulse-gold" />
+              <span className="font-body text-sm text-muted-foreground">
+                Paraiškos peržiūrimos per <span className="font-semibold text-primary">24–72 valandas</span>
+              </span>
+            </motion.div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="px-4 py-20">
+        <motion.div
+          initial={{ opacity: 0, scale: 0.95 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="mx-auto max-w-2xl rounded-lg border border-primary/30 bg-card p-10 text-center glow-gold"
+        >
+          <h2 className="font-display text-3xl font-bold uppercase tracking-[0.15em] text-gold-gradient">
+            Pasiruošęs tarnauti?
+          </h2>
+          <p className="mt-3 font-body text-sm text-muted-foreground">
+            Prisijunk prie elitiškiausio taktinio padalinio ir įrodyk savo vertę. Tavo misija prasideda dabar.
+          </p>
+          <Button variant="tactical" size="lg" className="mt-8 px-12 text-base">
+            Pateikti paraišką <ArrowRight className="ml-2 h-4 w-4" />
+          </Button>
+        </motion.div>
+      </section>
+
+      {/* FOOTER */}
+      <footer className="border-t border-border px-4 py-6">
+        <p className="text-center font-body text-xs text-muted-foreground">
+          © 2026 Lietuvos ARAS — Elitinis taktinis padalinys. Visos teisės saugomos. Tai yra vaidmenų žaidimo organizacija.
+        </p>
+      </footer>
+    </div>
+  );
+};
+
+export default Index;
